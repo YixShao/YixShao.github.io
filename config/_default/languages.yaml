@@ -24,6 +24,8 @@ zh:
   menu:
     main:
       - name: 个人简介
+        params:
+          short: 简介
         url: /zh/
         weight: 10
       - name: 动态
@@ -36,11 +38,15 @@ zh:
         identifier: cv
         weight: 35
       - name: 经历与技能
+        params:
+          short: 经历
         url: /zh/experience/
         weight: 40
       - name: 相册
         url: /zh/gallery/
         weight: 50
       - name: 联系我
+        params:
+          short: 联系
         url: /zh/#contact
         weight: 60

@@ -39,7 +39,7 @@ sections:
     id: news
     content:
       title: 学术动态与近期活动
-      count: 6
+      count: 8
       items:
         - month: "2026-12"
           kind: 观测获时

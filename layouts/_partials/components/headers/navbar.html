@@ -9,7 +9,13 @@
         {{ if eq .Identifier "cv" }}
           <a class="cv-link" href="{{ site.Params.cv_file | relURL }}" target="_blank" rel="noopener">{{ .Name }}</a>
         {{ else }}
-          <a href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+          <a href="{{ .URL | relLangURL }}">
+            {{- if .Params.short -}}
+              <span class="nav-full">{{ .Name }}</span><span class="nav-short">{{ .Params.short }}</span>
+            {{- else -}}
+              {{ .Name }}
+            {{- end -}}
+          </a>
         {{ end }}
       {{ end }}
     </div>
@@ -22,38 +28,6 @@
         {{ partial "functions/get_icon" (dict "name" "moon" "attributes" "aria-hidden=true class=night") }}
         {{ partial "functions/get_icon" (dict "name" "sun" "attributes" "aria-hidden=true class=day") }}
       </button>
-      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-links" aria-label="{{ if $zh }}菜单{{ else }}Menu{{ end }}">
-        {{ partial "functions/get_icon" (dict "name" "bars-3" "attributes" "aria-hidden=true class=menu-open") }}
-        {{ partial "functions/get_icon" (dict "name" "x-mark" "attributes" "aria-hidden=true class=menu-close") }}
-      </button>
     </div>
   </nav>
 </header>
-<script>
-  (() => {
-    const nav = document.querySelector('.academic-nav');
-    const button = nav.querySelector('.menu-button');
-    const links = nav.querySelector('#site-links');
-    function setMenu(open) {
-      button.setAttribute('aria-expanded', String(open));
-      links.classList.toggle('expanded', open);
-    }
-    button.addEventListener('click', () => {
-      const open = !links.classList.contains('expanded');
-      setMenu(open);
-      if (open) links.querySelector('a').focus();
-    });
-    document.addEventListener('click', e => {
-      if (!button.contains(e.target)) setMenu(false);
-    });
-    document.addEventListener('focusin', e => {
-      if (!nav.contains(e.target)) setMenu(false);
-    });
-    nav.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && links.classList.contains('expanded')) {
-        setMenu(false);
-        button.focus();
-      }
-    });
-  })();
-</script>

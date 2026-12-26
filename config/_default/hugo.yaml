@@ -23,6 +23,15 @@ removePathAccents: true
 
 build:
   writeStats: true
+# Research notes are undated. Keep links between them without blog metadata.
+cascade:
+  - target:
+      type: interests
+    params:
+      show_date: false
+      show_read_time: false
+      reading_time: false
+      profile: false
 enableGitInfo: false
 summaryLength: 30
 pagination:

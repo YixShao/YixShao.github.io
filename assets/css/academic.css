@@ -43,6 +43,10 @@ html.dark {
 .site-width :is(h1,h2,h3):lang(zh) { letter-spacing: .01em; }
 .site-width a:hover, .site-width button:hover { color: var(--ys-accent); }
 
+/* Undated research notes have an empty byline in the Hugo Blox template. */
+article main > h1 + .mb-16:not(:has(> div > *)) { margin-block: 0 1.65rem; }
+article main > h1 { text-wrap: balance; }
+
 /* Navigation */
 .academic-header { background: var(--ys-nav); backdrop-filter: blur(15px); border-bottom: 1px solid var(--ys-border); }
 .academic-nav, .wordmark, #site-links, .nav-tools, .nav-tools :is(a,button) {
@@ -65,12 +69,12 @@ html.dark {
 .nav-tools svg { width: 21px; height: 21px; }
 .nav-tools .nav-lang { font-size: .85rem; font-weight: 600; }
 .nav-tools :is(.nav-lang,button):hover { background: var(--ys-tint); }
-.nav-tools .menu-button, .nav-tools .day, .dark .nav-tools .night,
-.menu-button[aria-expanded=false] .menu-close, .menu-button[aria-expanded=true] .menu-open { display: none; }
+.nav-short, .nav-tools .day, .dark .nav-tools .night { display: none; }
 .dark .nav-tools .day { display: block; }
 
 /* Keep Hugo Blox's gradient mesh, with a single compact introduction. */
-.hbb-section:is(#bio, #news, #papers, #gallery, #contact) { padding: 0; scroll-margin-top: var(--ys-head); }
+/* Hugo Blox already sets scroll-padding-top to the measured sticky header height. */
+.hbb-section:is(#bio, #news, #papers, #gallery, #contact) { padding: 0; }
 #bio { border-bottom: 1px solid var(--ys-border); }
 /* The biography occupies the right column. On small screens it follows the identity. */
 .intro-grid {
@@ -227,13 +231,33 @@ html.dark {
 body:has(.intro-grid) .page-footer footer { margin-top: 0; padding-top: 12px; border-top: 1px solid var(--ys-line); }
 
 @media (max-width: 1020px) {
-  .nav-tools .menu-button { display: flex; }
-  #site-links {
-    display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--ys-nav);
-    padding: 12px var(--ys-gutter); box-shadow: 0 12px 18px rgb(23 28 63 / 9%);
-    max-height: calc(100dvh - var(--ys-head)); overflow-y: auto;
+  /* The links occupy their own row in the sticky header, above the page content. */
+  :root { --ys-head: 93px; }
+  .academic-header { background: white; }
+  .dark .academic-header { background: #101220; }
+  .academic-nav {
+    display: grid; grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: 50px auto; gap: 0; min-height: 0;
   }
-  #site-links.expanded { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .nav-tools { grid-column: 2; grid-row: 1; }
+  #site-links {
+    grid-column: 1 / -1; grid-row: 2; gap: 0; justify-content: space-between;
+    border-top: 1px solid var(--ys-border); flex-wrap: wrap;
+  }
+  #site-links a { display: flex; align-items: center; justify-content: center; min-height: 41px; padding: 0; }
+  #site-links a:focus-visible { outline-offset: -1px; }
+  #site-links a:lang(zh) { flex: 1 0 auto; }
+  #site-links a:lang(zh):first-child { justify-content: start; }
+  #site-links a:lang(zh):last-child { justify-content: end; }
+}
+@media (max-width: 560px) {
+  .nav-full { display: none; }
+  .nav-short { display: inline; }
+  #site-links { margin-inline: -6px; font-size: clamp(.75rem, 3.5vw, .9rem); }
+  #site-links:lang(zh) { font-size: clamp(.875rem, 3.85vw, 1rem); }
+  #site-links a { flex: 1 0 auto; }
+  #site-links:lang(en) { column-gap: 5px; }
+  #site-links a:lang(zh):first-child, #site-links a:lang(zh):last-child { justify-content: center; }
 }
 @media (max-width: 1200px) {
   .intro-grid { column-gap: 32px; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); }
@@ -272,23 +296,24 @@ body:has(.intro-grid) .page-footer footer { margin-top: 0; padding-top: 12px; bo
   .section-heading h2, #contact h2, .publication-list h1 { font-size: 1.55rem; }
 }
 @media (max-width: 680px) {
-  :root { --ys-gutter: 20px; --ys-head: 58px; }
-  .academic-nav { gap: 8px; }
+  :root { --ys-gutter: 20px; }
   .wordmark { font-size: 1.05rem; }
   .nav-tools { gap: 0; margin-right: -8px; }
   .intro-grid { padding-block: var(--ys-section-space); gap: 28px; }
-  .identity { grid-template-columns: clamp(98px, 29vw, 150px) minmax(0, 1fr); gap: 16px 13px; }
-  .portrait { grid-row: 1; }
-  .identity-text { align-self: center; }
-  .identity h1 { font-size: clamp(1.6rem, 7.3vw, 2.2rem); margin-bottom: 6px; }
-  .identity h1 span { font-size: .5em; }
-  .identity p { font-size: .92rem; line-height: 1.36; }
-  .identity .institution { font-size: .82rem; }
-  .institution span { display: block; height: 0; overflow: hidden; }
+  .identity { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 15px; }
+  .portrait { grid-row: 1; width: clamp(120px, 33vw, 144px); }
+  .identity h1 { font-size: clamp(1.75rem, 7.8vw, 2.1rem); margin-bottom: 8px; }
+  .identity h1 span { font-size: .55em; }
+  .identity p { font-size: .97rem; line-height: 1.45; }
+  .identity .institution { font-size: .845rem; text-wrap: balance; }
   .profile-links { grid-column: 1 / -1; justify-content: center; gap: clamp(6px, 2vw, 12px); }
   .profile-links a { width: 39px; height: 39px; }
   .profile-links .profile-cv { width: 68px; }
-  .bio-copy { font-size: .98rem; line-height: 1.62; }
+  .bio-copy { font-size: 1rem; line-height: 1.65; }
+  .bio-copy h2 { text-align: center; }
+  .bio-copy:lang(zh) p { text-align: justify; line-break: strict; text-wrap: wrap; line-height: 1.85; }
+  .bio-copy:lang(zh) a { white-space: nowrap; }
+  .bio-copy:lang(zh) a[href*="tsi.mcgill.ca"] { white-space: normal; }
   .bio-copy p + p { margin-top: 14px; }
   .education-list { font-size: .88rem; gap: 8px; }
   .education-list li { grid-template-columns: 7.3em minmax(0, 1fr); }
@@ -310,10 +335,8 @@ body:has(.intro-grid) .page-footer footer { margin-top: 0; padding-top: 12px; bo
   #contact aside a { padding: 12px 9px; gap: 8px; }
   #contact aside a > span:first-child { width: 32px; height: 32px; }
   #contact aside a .break-all { font-size: .81rem; }
-  .identity { gap: 14px 10px; }
-  .identity h1 { font-size: 1.48rem; }
-  .identity p { font-size: .835rem; }
-  .identity .institution { font-size: .78rem; }
+  .identity .institution { font-size: .81rem; }
+  .institution:lang(en) span { display: block; height: 0; overflow: hidden; }
   .profile-links a { width: 34px; height: 34px; }
   .profile-links .profile-cv { width: 55px; }
   .profile-links .profile-cv:lang(zh) { width: 72px; font-size: .82rem; }

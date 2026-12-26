@@ -40,7 +40,7 @@ sections:
     id: news
     content:
       title: News & Recent Activities
-      count: 6
+      count: 8
       items:
         - month: "2026-12"
           kind: Telescope time
