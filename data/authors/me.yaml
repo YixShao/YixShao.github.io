@@ -12,8 +12,13 @@ postnominals:
   - "PhD_student"
 status:
   icon: "📡"
-role: "Pulsar astronomy student"
-bio: "Welcome to my website! I am Yixuan Shao, a PhD student in astronomy at Nanjing University, working under the supervision of Prof. Ping Zhou since 2023 and I've also been working with Dongzi Li since 2024. From Oct. 2026 to Oct. 2027, I will join the team of Prof. Victoria Kaspi and work with CHIME/FRB. I received my BSc in Astronomy from Nanjing University in 2023. My research focuses on isolated neutron stars, including magnetars, central compact objects (CCOs), and high-magnetic-field pulsars, as well as their connection to fast radio bursts (FRBs) and supernova remnants (SNRs). I conduct multi-wavelength observations—spanning radio, optical, infrared, and X-ray bands—to investigate emission mechanisms and physical processes in extreme astrophysical environments."
+role: "PhD Candidate in Astronomy"
+bio: |-
+  I combine radio, optical, infrared and X-ray observations to study how neutron stars emit radiation across the spectrum, what drives their activity, and how different types of neutron stars form and evolve. I also study [fast radio bursts](/interests/fast-radio-bursts/) and [supernova remnants](/interests/supernova-remnants/) associated with young compact objects.
+
+  In 2023, I started my PhD at [Nanjing University](https://astronomy.nju.edu.cn/) under the supervision of [Prof. Ping Zhou](https://astronomy.nju.edu.cn/people/zp.html) after earning my BSc in astronomy there. Since 2024, I’ve also worked with [Prof. Dongzi Li](https://astro.tsinghua.edu.cn/en/info/1040/2577.htm) at Tsinghua University.
+
+  From October 2026 to October 2027, I’m visiting [McGill’s Trottier Space Institute](https://tsi.mcgill.ca/), where I collaborate with [Prof. Victoria Kaspi](https://www.physics.mcgill.ca/~vkaspi/) and [Dr. Ryan Mckinven](https://orcid.org/0000-0001-7348-6900) to study the polarization of fast radio bursts using [CHIME/FRB](https://chime-frb.ca/) baseband data.
 affiliations:
   - name: "School of Astronomy and Space Science"
     url: "https://astronomy.nju.edu.cn/"
@@ -26,8 +31,13 @@ links:
     label: "Gmail"
   - icon: "brands/github"
     url: "https://github.com/YixShao"
+    label: "GitHub"
   - icon: "academicons/orcid"
     url: "https://orcid.org/0000-0001-5684-0103"
+    label: "ORCID"
+  - icon: "academicons/google-scholar"
+    url: "https://scholar.google.com/citations?user=H5R81scAAAAJ&hl=en"
+    label: "Google Scholar"
 interests: []
 education:
   - degree: "BS in Astronomy"
@@ -40,6 +50,11 @@ education:
     start: "2023-09-01"
     end: ""
     summary: ""
+  - degree: "Visiting PhD Student"
+    institution: "McGill University"
+    start: "2026-10-01"
+    end: "2027-10-01"
+    year: "2026–2027"
 experience: []
 skills:
   - name: "Coding Skills"

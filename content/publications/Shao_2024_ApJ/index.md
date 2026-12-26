@@ -2,7 +2,7 @@
 title: "GTC Optical/Near-infrared Upper Limits and NICER X-Ray Analysis of SGR J1935+2154 for the Outburst in 2022"
 authors:
 - me
-- Ping Zhou et, al.
+- ping-zhou-et-al
 ##author_notes:
 ##- "Equal contribution"
 ##- "Equal contribution"
@@ -18,7 +18,7 @@ publication_types: ["article-journal"]
 
 # Publication name and optional abbreviated publication name.
 publication: "The Astrophysical Journal"
-##publication_short: "ApJL"
+publication_short: "ApJ 976, 99"
 
 abstract: The Galactic magnetar SGR J1935+2154 has undergone another outburst since 2022 October 10. We present the results of searching for an optical/NIR counterpart of SGR J1935+2154 before and during this outburst. No counterpart was detected at the magnetar's position in ${r'}$ and ${z'}$ bands, providing stringent upper limits of $r'\gtrsim 28.65$ and $z'\gtrsim 26.27$. Using archival X-ray data from NICER, we investigated the properties of the bursts and the spectral evolution of persistent emission. The burst flux $F$ showed a power-law distribution of $N\propto F^{-0.76\pm0.10}$ for flux $\gtrsim 2.6\times 10^{-9}\rm{\ erg\ cm^{-2}\ s^{-1}}$, while the temperature and radius followed a lognormal distribution with $kT=1.63^{+0.73}_{-0.50}\ \rm{keV}$ and $R_{\rm bb}=4.35_{-1.35}^{+1.95}\ \rm{km}$, respectively. The persistent flux evolution experienced a quick decay and an enhancement  $\sim 27$ days after the BAT trigger. Using the near-infrared (NIR) and X-ray emission, together with the GTC optical/NIR upper limits, we discussed the origin of the NIR emission from the magnetar based on the fallback disk model and magnetosphere model. We found that either model cannot be ruled out with currently available data. Further mid-infrared observations are needed to find out the mechanism for producing the NIR emission from SGR J1935+2154.
 
@@ -26,8 +26,10 @@ abstract: The Galactic magnetar SGR J1935+2154 has undergone another outburst si
 summary: Despite intense X-ray bursting activity, deep optical/NIR observations reveal no counterpart to the magnetar SGR J1935+2154.
 
 tags:
-- Source Themes
+- Magnetar
 featured: true
+first_author: true
+byline: "Y.-X. Shao, P. Zhou, X.-D. Li, B.-B. Zhang, A. J. Castro-Tirado, P. Wang, et al."
 
 hugoblox:
   ids:
@@ -35,7 +37,7 @@ hugoblox:
 
 links:
   - type: pdf
-    url: https://arxiv.org/abs/2410.00635
+    url: https://arxiv.org/pdf/2410.00635
   - type: ADS
     url: https://ui.adsabs.harvard.edu/abs/2024ApJ...976...99S/abstract
   - type: doi

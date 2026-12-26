@@ -1,0 +1,50 @@
+# In CV order. Each bibcode identifies the corresponding BibTeX file in assets/citations.
+- title: 'Pulsar Gleaners: Discovery of 19 Pulsars in FAST Archival Data at |b| < 5° and Decl. < −5°'
+  byline: S.-J. Gao, Y.-X. Shao, X.-D. Li
+  journal: ApJ 997, 210
+  year: 2026
+  bibcode: 2026ApJ...997..210G
+  doi: 10.3847/1538-4357/ae3243
+  arxiv: '2601.01912'
+- title: Search for Radio Pulsations from Neutron Star Candidates in Detached Binaries
+  byline: S.-J. Gao, X.-D. Li, S. Wang, K. El-Badry, D.-J. Zhou, Y.-X. Shao, et al.
+  journal: ApJ 997, 222
+  year: 2026
+  bibcode: 2026ApJ...997..222G
+  doi: 10.3847/1538-4357/ae2616
+  arxiv: '2511.20242'
+- title: 'RRAT J2325–0530: A Rotating Radio Transient with an Atypical Waiting-time Distribution'
+  byline: S.-J. Gao, X.-D. Li, Z. Yan, Y.-X. Shao, P. Zhou
+  journal: ApJ 991, 201
+  year: 2025
+  bibcode: 2025ApJ...991..201G
+  doi: 10.3847/1538-4357/adff5b
+  arxiv: '2508.17657'
+- title: 'A Target Search for Fast Radio Bursts Associated with Two Fast Blue Optical Transients: AT2018cow and CSS161010'
+  byline: S.-J. Gao, X.-D. Li, Y.-X. Shao, P. Zhou, P. Wang, Y.-W. Yu, Z. Yan, D. Li
+  journal: ApJ 990, 93
+  year: 2025
+  bibcode: 2025ApJ...990...93G
+  doi: 10.3847/1538-4357/adf732
+  arxiv: '2508.17656'
+- title: 'Triggering the Untriggered: The First Einstein Probe-detected Gamma-Ray Burst 240219A and Its Implications'
+  byline: Y.-H. I. Yin, B.-B. Zhang, J. Yang, H. Sun, C. Zhang, Y.-X. Shao, et al.
+  journal: ApJL 975, L27
+  year: 2024
+  bibcode: 2024ApJ...975L..27Y
+  doi: 10.3847/2041-8213/ad8652
+  arxiv: '2407.10156'
+- title: Discovery of a Millisecond Pulsar Associated with Terzan 6
+  byline: S.-J. Gao, Y.-X. Shao, P. Wang, P. Zhou, X.-D. Li, L. Zhang, et al.
+  journal: ApJL 974, L2
+  year: 2024
+  bibcode: 2024ApJ...974L...2G
+  doi: 10.3847/2041-8213/ad7a69
+  arxiv: '2409.10801'
+- title: Upper Limits on the Radio Pulses from Magnetars and a Central Compact Object with FAST
+  byline: W.-J. Lu, P. Zhou, P. Wang, Y.-X. Shao, X.-D. Li, J. Vink, D. Li, Y. Chen
+  journal: ApJ 963, 151
+  year: 2024
+  bibcode: 2024ApJ...963..151L
+  doi: 10.3847/1538-4357/ad27cf
+  arxiv: '2402.05647'

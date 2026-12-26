@@ -1,0 +1,12 @@
+<ul class="activity-list">
+  {{ range . }}
+    {{ $date := time.AsTime (printf "%s-01" .month) }}
+    <li>
+      <div class="event-meta">
+        <time datetime="{{ .month }}">{{ if eq site.Language.Lang "zh" }}{{ $date.Format "2006年1月" }}{{ else }}{{ $date.Format "Jan 2006" }}{{ end }}</time>
+        <span>{{ .kind }}</span>
+      </div>
+      <p>{{ .text | markdownify }}</p>
+    </li>
+  {{ end }}
+</ul>

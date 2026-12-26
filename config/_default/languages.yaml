@@ -15,6 +15,7 @@ zh:
   title: 邵一轩（Yixuan Shao）
   weight: 2
   params:
+    cv_download_label: 下载简历
     description: 邵一轩（Yixuan Shao）的个人学术主页。南京大学天文学博士研究生，研究脉冲星、中子星、快速射电暴和超新星遗迹。
     hugoblox:
       identity:
@@ -31,11 +32,14 @@ zh:
       - name: 论文
         url: /zh/#papers
         weight: 30
+      - name: 简历
+        identifier: cv
+        weight: 35
       - name: 经历与技能
         url: /zh/experience/
         weight: 40
       - name: 相册
-        url: /zh/#gallery
+        url: /zh/gallery/
         weight: 50
       - name: 联系我
         url: /zh/#contact

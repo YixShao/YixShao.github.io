@@ -1,0 +1,55 @@
+{{ $content := .wcBlock.content }}
+{{ $zh := eq .wcPage.Lang "zh" }}
+{{ $items := $content.items }}
+{{ $count := int $content.count }}
+<div class="site-width home-section">
+  <div class="section-heading">
+    <h2 id="news-heading">{{ $content.title }}</h2>
+    {{ if gt (len $items) $count }}
+      <button class="section-link news-toggle" type="button" hidden aria-controls="news-window" aria-expanded="false">
+        <span class="when-closed">{{ if $zh }}查看全部 {{ len $items }} 条{{ else }}View all {{ len $items }}{{ end }}</span>
+        <span class="when-open">{{ if $zh }}收起往期动态{{ else }}Show fewer{{ end }}</span>
+        {{ partial "functions/get_icon" (dict "name" "chevron-down" "attributes" "aria-hidden=true") }}
+      </button>
+    {{ end }}
+  </div>
+  <div id="news-window" role="region" aria-labelledby="news-heading" data-count="{{ $count }}">
+    {{ partial "activity-rows.html" $items }}
+  </div>
+</div>
+{{ if gt (len $items) $count }}
+<script>
+  (() => {
+    const panel = document.getElementById('news-window');
+    const list = panel.querySelector('ul');
+    const toggle = document.querySelector('.news-toggle');
+    const items = [...list.children];
+    const count = Number(panel.dataset.count);
+
+    // Use the actual row heights so wrapped titles and a one-column mobile list both fit.
+    function fitRows() {
+      if (!panel.classList.contains('expanded')) return;
+      const rows = [...new Set(items.map(item => item.offsetTop))];
+      const limit = rows[6] ? rows[6] - parseFloat(getComputedStyle(list).rowGap) : list.offsetHeight;
+      panel.style.setProperty('--news-height', limit + 'px');
+    }
+    function showAll(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('expanded', open);
+      items.slice(count).forEach(item => item.hidden = !open);
+      panel.scrollTop = 0;
+      if (open) {
+        panel.tabIndex = 0;
+        fitRows();
+        panel.focus({preventScroll: true});
+      } else {
+        panel.removeAttribute('tabindex');
+      }
+    }
+    showAll(false);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => showAll(toggle.getAttribute('aria-expanded') !== 'true'));
+    new ResizeObserver(fitRows).observe(list);
+  })();
+</script>
+{{ end }}

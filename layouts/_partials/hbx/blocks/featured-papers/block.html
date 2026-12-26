@@ -1,0 +1,32 @@
+{{ $content := .wcBlock.content }}
+{{ $papers := where (where site.RegularPages "Section" "publications") "Params.featured" true }}
+<div class="site-width home-section">
+  <div class="section-heading">
+    <h2>{{ $content.title }}</h2>
+    {{ with site.GetPage "/publications" }}
+      <a class="section-link" href="{{ .RelPermalink }}">{{ $content.more }} {{ partial "functions/get_icon" (dict "name" "arrow-right" "attributes" "aria-hidden=true") }}</a>
+    {{ end }}
+  </div>
+  <div class="paper-grid">
+    {{ range $papers.ByDate.Reverse }}
+      {{ $paper := . }}
+      <article class="paper">
+        {{ with .Resources.GetMatch "featured.*" }}
+          {{ $preview := .Resize "1120x webp q88" }}
+          <a class="paper-figure{{ if $paper.Params.preview_position }} crop-figure{{ end }}" href="{{ $paper.RelPermalink }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ $preview.RelPermalink }}" loading="lazy" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="" {{ with $paper.Params.preview_position }}style="object-position:{{ . }}"{{ end }}>
+          </a>
+        {{ end }}
+        <div class="paper-body">
+          <div class="paper-meta">
+            {{ with .Params.tags }}<span>{{ index . 0 }}</span>{{ end }}
+            <span>{{ .Params.publication_short | default .Params.publication }} · {{ .Date.Year }}</span>
+          </div>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ .Params.summary }}</p>
+          <div class="paper-actions">{{ partial "page_links.html" (dict "page" . "is_list" 1) }}</div>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</div>

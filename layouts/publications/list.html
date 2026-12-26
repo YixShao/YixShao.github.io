@@ -1,0 +1,51 @@
+{{ define "main" }}
+  {{ $zh := eq .Lang "zh" }}
+  {{/* Classify each paper once, then use its translation for the detail page and buttons. */}}
+  {{ $papers := where site.Sites.Default.RegularPages "Section" "publications" }}
+  {{ $lead := where $papers.ByDate.Reverse "Params.first_author" true }}
+  <main class="site-width publication-list">
+    <h1>{{ .Title }}</h1>
+    <section>
+      <h2>{{ if $zh }}第一作者论文{{ else }}First-author publications{{ end }} <span>({{ len $lead }})</span></h2>
+      <ol>
+        {{ range $lead }}
+          {{ $local := index (where .AllTranslations "Lang" $.Lang) 0 | default . }}
+          <li>
+            <h3><a href="{{ $local.RelPermalink }}">{{ $local.Title }}</a></h3>
+            <p>{{ .Params.byline | replaceRE "Y[.]-X[.] Shao" "<strong>Y.-X. Shao</strong>" | safeHTML }}</p>
+            <div class="reference">
+              <span>{{ .Params.publication_short }} · {{ .Date.Year }}</span>
+              <div class="paper-actions">{{ partial "page_links.html" (dict "page" $local "is_list" 1) }}</div>
+            </div>
+          </li>
+        {{ end }}
+      </ol>
+    </section>
+    <section>
+      <h2>{{ if $zh }}合作论文{{ else }}Co-authored publications{{ end }} <span>({{ len site.Data.coauthored }})</span></h2>
+      <ol>
+        {{ range site.Data.coauthored }}
+          {{ $ads := printf "https://ui.adsabs.harvard.edu/abs/%s/abstract" .bibcode }}
+          {{ $bib := resources.Get (printf "citations/%s.bib" .bibcode) }}
+          {{ $links := slice
+            (dict "type" "pdf" "url" (printf "https://arxiv.org/pdf/%s" .arxiv))
+            (dict "type" "site" "label" "ADS" "url" $ads)
+            (dict "type" "doi" "url" (printf "https://doi.org/%s" .doi))
+            (dict "type" "bibtex" "url" $bib.RelPermalink)
+            (dict "type" "preprint" "url" (printf "https://arxiv.org/abs/%s" .arxiv))
+          }}
+          {{/* Reuse the same buttons and clipboard behavior for entries without a dedicated page. */}}
+          {{ $entry := dict "Params" (dict "links" $links) "Resources" $.Resources "File" $.File }}
+          <li>
+            <h3><a href="{{ $ads }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+            <p>{{ .byline | replaceRE "Y[.]-X[.] Shao" "<strong>Y.-X. Shao</strong>" | safeHTML }}</p>
+            <div class="reference">
+              <span>{{ .journal }} · {{ .year }}</span>
+              <div class="paper-actions">{{ partial "page_links.html" (dict "page" $entry "is_list" 1) }}</div>
+            </div>
+          </li>
+        {{ end }}
+      </ol>
+    </section>
+  </main>
+{{ end }}

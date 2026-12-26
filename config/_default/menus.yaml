@@ -4,7 +4,7 @@
 #   The weight parameter defines the order that the links will appear in.
 
 main:
-  - name: Bio
+  - name: About
     identifier: 72SYXDXt
     url: /
     weight: 10
@@ -12,10 +12,13 @@ main:
     identifier: dRmWHFZ9
     url: /#news
     weight: 20
-  - name: Papers
+  - name: Publications
     identifier: fZJ6_obN
     url: /#papers
     weight: 30
+  - name: CV
+    identifier: cv
+    weight: 35
   #- name: Talks
   #  identifier: 1uGs0AYb
   #  url: /#talks

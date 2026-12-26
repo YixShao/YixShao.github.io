@@ -10,6 +10,12 @@ name:
 status:
   icon: "📡"
 role: "高能天体物理博士研究生"
+bio: |-
+  我结合射电、光学、红外和 X 射线等多波段观测，研究中子星在不同波段的辐射机制和活动行为，探索不同类型的中子星如何形成和演化。我的研究也拓展到与年轻致密星相关的[超新星遗迹](/zh/interests/supernova-remnants/)、[快速射电暴](/zh/interests/fast-radio-bursts/)等领域。
+
+  2023 年，我在[南京大学](https://astronomy.nju.edu.cn/)获得天文学学士学位，随后在南大天文系直博，在[周平](https://astronomy.nju.edu.cn/people/zp.html)副教授的指导下开展研究。自 2024 年起，我也与清华大学的[李冬子](https://astro.tsinghua.edu.cn/info/1040/1993.htm)老师合作。
+
+  2026 年 10 月至 2027 年 10 月，我在[麦吉尔大学 Trottier 空间研究所](https://tsi.mcgill.ca/)联合培养，与 [Victoria Kaspi](https://www.physics.mcgill.ca/~vkaspi/) 教授和 [Ryan Mckinven](https://orcid.org/0000-0001-7348-6900) 博士合作，利用 [CHIME/FRB](https://chime-frb.ca/) 基带数据研究快速射电暴的偏振。
 affiliations:
   - name: "南京大学天文与空间科学学院"
     url: "https://astronomy.nju.edu.cn/"
@@ -26,6 +32,9 @@ links:
   - icon: "academicons/orcid"
     url: "https://orcid.org/0000-0001-5684-0103"
     label: "ORCID"
+  - icon: "academicons/google-scholar"
+    url: "https://scholar.google.com/citations?user=H5R81scAAAAJ&hl=zh-CN"
+    label: "Google Scholar"
 ids:
   orcid: "0000-0001-5684-0103"
 
@@ -43,6 +52,11 @@ education:
     year: "2023年9月至今"
     summary: ""
 
+  - degree: "博士联合培养"
+    institution: "麦吉尔大学"
+    start: "2026-10-01"
+    end: "2027-10-01"
+    year: "2026–2027"
 experience: []
 
 skills:

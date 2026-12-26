@@ -2,7 +2,7 @@
 title: "Absence of Radio Emission Reveals an Exceptionally Weak Explosion of the Putative Historical Supernova Pa 30"
 authors:
 - me
-- Ping Zhou et, al.
+- ping-zhou-et-al
 ##author_notes:
 ##- "Equal contribution"
 ##- "Equal contribution"
@@ -18,16 +18,19 @@ publication_types: ["article-journal"]
 
 # Publication name and optional abbreviated publication name.
 publication: "The Astrophysical Journal Letters"
-##publication_short: "ApJL"
+publication_short: "ApJL 992, L6"
 
 abstract: We present the first deep radio continuum observations of Pa 30, a nebula hosting a unique optical source driven by an ultrafast outflow with a velocity of 16,000 km~s$^{-1}$. The nebula was proposed to be the remnant of a white dwarf merger that occurred in 1181CE.  We report no detection of the radio diffuse emission from Pa 30 or radio emission from the central source, setting $3\sigma$ upper limit flux densities of $0.84\,\rm mJy$ and $0.29\,\rm mJy$ at 1.5 GHz and 6 GHz, respectively, for Pa 30. The radio surface brightness of Pa 30 is $\sim 3$ orders of magnitude smaller than that of typical supernova remnants (SNRs) with comparable angular size. If Pa 30 is an SNR, our observations show it to be the faintest known in the radio band. Considering that 10\% of the supernova (SN) kinetic energy is transferred to cosmic rays (CRs), the absence of radio synchrotron emission suggests that the SN kinetic energy $\lesssim3\times 10^{47}(B/10~\mu\rm G)^{-1.65}$ erg, which is 3 to 4 orders of magnitude lower than that of typical SNRs and the lowest measured among Galactic SNRs. There is also an indication of inefficient CR acceleration for this source. The low SN kinetic energy either implies the potential existence of many more radio-faint, sub-energetic SNRs in our Galaxy or challenges the SNR interpretation of Pa 30.
 
 # Summary. An optional shortened abstract.
-summary: The double WD merger remnant Pa30 may be an extremely sub-energetic supernova remnant, three orders of magnitude less energetic than typical SNRs.
+summary: If Pa 30 is a supernova remnant, its radio faintness suggests an explosion at least a thousand times less energetic than a typical supernova.
 
 tags:
-- Source Themes
+- Supernova Remnants
 featured: true
+first_author: true
+byline: "Y.-X. Shao, P. Zhou, X. Zhang, Z.-Y. Zhang, Y. Chen, Q. Han, et al."
+preview_position: bottom
 
 hugoblox:
   ids:
