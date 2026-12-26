@@ -35,7 +35,7 @@
       {{ range sort $profile.education "start" "desc" }}
         <li>
           <span>{{ substr .start 0 4 }}–{{ if .end }}{{ substr .end 0 4 }}{{ else if $zh }}至今{{ else }}Present{{ end }}</span>
-          <div><strong>{{ .degree }}</strong> · {{ .institution }}</div>
+          <div><strong>{{ .degree }}</strong><span class="education-separator" aria-hidden="true"> · </span>{{ .institution }}</div>
         </li>
       {{ end }}
     </ul>

@@ -126,7 +126,7 @@ article main > h1 { text-wrap: balance; }
 .profile-details h2:not(:first-child) { margin-top: 21px; }
 .education-list { display: grid; gap: 7px; font-size: .905rem; line-height: 1.52; }
 .education-list li { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); align-items: baseline; }
-.education-list span { font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--ys-muted); }
+.education-list li > span { font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--ys-muted); }
 .education-list strong { color: var(--ys-ink); font-weight: 600; }
 .profile-topics { display: flex; gap: 6px 8px; flex-wrap: wrap; }
 .profile-topics a {
@@ -137,6 +137,13 @@ article main > h1 { text-wrap: balance; }
 .profile-topics a:hover { border-color: var(--ys-accent); background: var(--ys-tint); }
 .bio-copy { grid-area: bio; align-self: center; font-size: 1.055rem; line-height: 1.73; text-wrap: pretty; }
 .bio-copy h2 { margin-bottom: 22px; }
+.bio-copy:lang(en) p {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+.bio-copy:lang(en) a { -webkit-hyphens: manual; hyphens: manual; }
 .bio-copy:lang(zh) { line-height: 1.9; }
 .bio-copy p + p { margin-top: 18px; }
 .bio-copy a { color: var(--ys-accent); font-weight: 600; }
@@ -315,10 +322,21 @@ body:has(.intro-grid) .page-footer footer { margin-top: 0; padding-top: 12px; bo
   .bio-copy:lang(zh) a { white-space: nowrap; }
   .bio-copy:lang(zh) a[href*="tsi.mcgill.ca"] { white-space: normal; }
   .bio-copy p + p { margin-top: 14px; }
-  .education-list { font-size: .88rem; gap: 8px; }
-  .education-list li { grid-template-columns: 7.3em minmax(0, 1fr); }
-  .education-list span { font-size: .8rem; }
-  .profile-topics a { font-size: .8rem; }
+  .profile-details h2 { text-align: center; margin-bottom: 14px; }
+  .profile-details h2:not(:first-child) { margin-top: 26px; }
+  .education-list { width: fit-content; max-width: 100%; margin-inline: auto; font-size: .91rem; gap: 12px; }
+  .education-list li { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 16px; }
+  .education-list li > span { font-size: .82rem; text-align: right; }
+  .education-list:lang(zh) li { grid-template-columns: 5rem minmax(0, 1fr); column-gap: 12px; }
+  .education-list:lang(en) strong { display: block; }
+  .education-list:lang(en) .education-separator { display: none; }
+  .profile-topics { justify-content: center; gap: 8px; text-align: center; }
+  .profile-topics a { font-size: .84rem; padding: 7px 9px; }
+  .profile-topics:last-child {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 23rem; margin-inline: auto;
+  }
+  .profile-topics:last-child a { display: grid; align-items: center; height: 100%; padding-inline: 5px; }
   .activity-list, .paper-grid, .album-previews { grid-template-columns: 1fr; }
   .activity-list { row-gap: 20px; }
   .activity-list p { font-size: .94rem; }
@@ -326,8 +344,10 @@ body:has(.intro-grid) .page-footer footer { margin-top: 0; padding-top: 12px; bo
   .paper-body { padding: 15px 16px 9px; }
   .paper-actions { justify-content: space-between; gap: 0 8px; padding-top: 5px; }
   .paper-actions .hb-attachment-link { min-height: 40px; }
-  .gallery-intro { font-size: .92rem; margin-bottom: 22px; }
-  .album-previews { row-gap: 28px; }
+  .gallery-intro { font-size: .92rem; margin-bottom: 26px; }
+  .album-previews { row-gap: 32px; text-align: center; }
+  .gallery-intro, .album-previews p { margin-inline: auto; max-width: 26rem; text-wrap: balance; }
+  .album-previews p { margin-block: 8px 16px; line-height: 1.7; }
 }
 @media (max-width: 375px) {
   :root { --ys-gutter: 15px; }
@@ -340,6 +360,8 @@ body:has(.intro-grid) .page-footer footer { margin-top: 0; padding-top: 12px; bo
   .profile-links a { width: 34px; height: 34px; }
   .profile-links .profile-cv { width: 55px; }
   .profile-links .profile-cv:lang(zh) { width: 72px; font-size: .82rem; }
+  .education-list:lang(zh) { font-size: .875rem; }
+  .profile-topics:last-child a:lang(en) { font-size: clamp(.75rem, 3.8vw, .84rem); padding-inline: 3px; }
   .paper-actions .hb-attachment-link { font-size: .76rem; }
 }
 @media (prefers-reduced-motion: reduce) {
